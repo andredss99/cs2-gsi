@@ -1,13 +1,16 @@
 <?php
 
 namespace Gsi\Events\Listeners;
+use Gsi\WebsocketServer;
 use Swoole\WebSocket\Server;
 
 abstract class EventListener
 {
     public function __construct(
-        private Server $server
+//        protected WebsocketServer $server
     ) {}
 
-    public abstract function update(string $eventType, object $data);
+    public function update(string $eventType, array $data) {
+        echo json_encode([$eventType => $data]);
+    }
 }

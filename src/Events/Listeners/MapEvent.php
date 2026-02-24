@@ -6,8 +6,8 @@ use Gsi\Events\Listeners\EventListener;
 
 class MapEvent extends EventListener
 {
-    public function update(string $eventType, object $data)
+    /*public function update(string $eventType, array $data)
     {
-        // TODO: Implement update() method.
-    }
+        var_dump("EVENTO DE $eventType CRIADO", $data);
+    }*/
 }

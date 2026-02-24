@@ -1,2 +1,7 @@
 .idea
 /vendor/
+docs/
+index.php
+composer.lock
+plan-*
+logs/
