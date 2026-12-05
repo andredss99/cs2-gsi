@@ -39,7 +39,16 @@ expect()->extend('toBeOne', function () {
 |
 */
 
-function something()
+function fixture($name): array {
+    return json_decode(
+        file_get_contents(__DIR__ . DIRECTORY_SEPARATOR . "Fixtures/{$name}.json"),
+        true,
+        flags: JSON_THROW_ON_ERROR
+    );
+}
+
+function payload(array $overrides = []): array
 {
-    // ..
+    $base = fixture('map_live_round_live');
+    return array_replace_recursive($base, $overrides);
 }

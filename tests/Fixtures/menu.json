@@ -1,0 +1,14 @@
+{
+  "provider": {
+    "name": "Counter-Strike: Global Offensive",
+    "appid": 730,
+    "version": 14126,
+    "steamid": "76561198056528922",
+    "timestamp": 1764538978
+  },
+  "player": {
+    "steamid": "76561198056528922",
+    "name": "sidnelson",
+    "activity": "menu"
+  }
+}
