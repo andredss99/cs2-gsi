@@ -9,7 +9,13 @@ readonly class Bomb implements JsonSerializable
 {
     public function __construct(
         private BombState $state
-    ) {}
+    ) {
+    }
+
+    public function getState(): BombState
+    {
+        return $this->state;
+    }
 
     public function jsonSerialize(): array
     {

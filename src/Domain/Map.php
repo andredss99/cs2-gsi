@@ -10,7 +10,8 @@ readonly class Map implements JsonSerializable
     public function __construct(
         private string $name,
         private MapPhase $phase,
-    ) {}
+    ) {
+    }
 
     public function getName(): string
     {

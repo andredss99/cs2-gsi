@@ -12,7 +12,8 @@ readonly class Round implements JsonSerializable
         private RoundPhase $phase,
         private float $countdown,
         private ?Bomb $bomb
-    ) {}
+    ) {
+    }
 
     public function getCurrent(): int
     {

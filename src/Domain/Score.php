@@ -9,7 +9,8 @@ readonly class Score implements JsonSerializable
     public function __construct(
         private int $ct,
         private int $t
-    ) {}
+    ) {
+    }
 
     public function ct(): int
     {
