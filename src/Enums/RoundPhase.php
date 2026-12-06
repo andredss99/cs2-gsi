@@ -6,8 +6,8 @@ enum RoundPhase: string
 {
     use EnumValueFormatter;
 
-    case Live = 'live';
-    case Freezetime = 'freezetime';
-    case Bomb = 'bomb';
-    case Over = 'over';
+    case LIVE = 'live';
+    case FREEZETIME = 'freezetime';
+    case BOMB = 'bomb';
+    case OVER = 'over';
 }

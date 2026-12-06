@@ -6,6 +6,6 @@ enum MapPhase: string
 {
     use EnumValueFormatter;
 
-    case Live = 'live';
-    case Warmup = 'warmup';
+    case LIVE = 'live';
+    case WARMUP = 'warmup';
 }

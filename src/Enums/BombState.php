@@ -6,11 +6,11 @@ enum BombState: string
 {
     use EnumValueFormatter;
 
-    case Planting = 'planting';
-    case Planted = 'planted';
-    case Defusing = 'defusing';
-    case Defused = 'defused';
-    case Exploded = 'exploded';
-    case Carried = 'carried';
-    case Dropped = 'dropped';
+    case PLANTING = 'planting';
+    case PLANTED = 'planted';
+    case DEFUSING = 'defusing';
+    case DEFUSED = 'defused';
+    case EXPLODED = 'exploded';
+    case CARRIED = 'carried';
+    case DROPPED = 'dropped';
 }

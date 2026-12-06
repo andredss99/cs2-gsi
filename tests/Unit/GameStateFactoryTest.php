@@ -77,7 +77,7 @@ describe('round on freezetime', function () {
             ->and($round->getBomb())->toBeInstanceOf(Bomb::class)
             ->and($round->getBomb()->getState())->toBeInstanceOf(BombState::class)
             ->and($round->getBomb()->getState()->value)->toEqual($data['bomb']['state'])
-            ->and($round->getBomb()->getState()->value)->toBeIn([BombState::Carried->value, BombState::Dropped->value])
+            ->and($round->getBomb()->getState()->value)->toBeIn([BombState::CARRIED->value, BombState::DROPPED->value])
             ->and($score->t())->toEqual($data['map']['team_ct']['score'])
             ->and($score->t())->toBeInt()
             ->and($score->ct())->toEqual($data['map']['team_t']['score'])
@@ -118,7 +118,7 @@ describe('round live', function () {
             ->and($round->getBomb())->toBeInstanceOf(Bomb::class)
             ->and($round->getBomb()->getState())->toBeInstanceOf(BombState::class)
             ->and($round->getBomb()->getState()->value)->toEqual($data['bomb']['state'])
-            ->and($round->getBomb()->getState()->value)->toBeIn([BombState::Carried->value, BombState::Dropped->value])
+            ->and($round->getBomb()->getState()->value)->toBeIn([BombState::CARRIED->value, BombState::DROPPED->value])
             ->and($score->t())->toEqual($data['map']['team_ct']['score'])
             ->and($score->t())->toBeInt()
             ->and($score->ct())->toEqual($data['map']['team_t']['score'])
@@ -146,7 +146,7 @@ describe('round live bomb planted', function() {
         expect($gameState)->toBeInstanceOf(GameState::class)
             ->and($round->getBomb()->getState())->toBeInstanceOf(BombState::class)
             ->and($round->getBomb()->getState()->value)->toEqual($data['bomb']['state'])
-            ->and($round->getBomb()->getState()->value)->toEqual(BombState::Planted->value);
+            ->and($round->getBomb()->getState()->value)->toEqual(BombState::PLANTED->value);
     });
 
     test('test serialize game state in round freezetime', function () use ($gameState) {
