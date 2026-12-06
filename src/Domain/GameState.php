@@ -9,7 +9,9 @@ readonly class GameState implements JsonSerializable
     public function __construct(
         private ?Map $map,
         private ?Round $round,
-        private ?Score $score
+        private ?Score $score,
+        private ?array $previously,
+        private ?array $added
     ) {
     }
 
@@ -26,6 +28,16 @@ readonly class GameState implements JsonSerializable
     public function getScore(): ?Score
     {
         return $this->score;
+    }
+
+    public function getPreviously(): ?array
+    {
+        return $this->previously;
+    }
+
+    public function getAdded(): ?array
+    {
+        return $this->added;
     }
 
     public function jsonSerialize(): array
