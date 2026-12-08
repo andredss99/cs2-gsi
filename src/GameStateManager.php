@@ -4,10 +4,9 @@ namespace Gsi;
 
 use ArrayObject;
 use Gsi\Domain\GameState;
-use Gsi\EventHandler\{Detectors\EventDetectorInterface, Dispatcher\EventDispatcher, MatchEvent};
+use Gsi\EventHandler\{Detectors\EventDetectorInterface, EventDispatcher, MatchEvent};
 use Gsi\Normalizer\GameStateFactory;
 use Monolog\Handler\StreamHandler;
-use Monolog\Level;
 use Monolog\Logger;
 use Psr\EventDispatcher\EventDispatcherInterface;
 use Psr\Log\LoggerInterface;
@@ -19,24 +18,24 @@ class GameStateManager
     private EventDispatcherInterface $dispatcher;
     private LoggerInterface $logger;
 
-    /**
-     * @param bool $withLogger Create the GameStateManager with the ability to log important events
-     */
-    public function __construct(bool $withLogger = false)
+    public function __construct(EventDispatcherInterface $dispatcher)
     {
-        $this->dispatcher = new EventDispatcher();
+        $this->dispatcher = $dispatcher;
 
-        if ($withLogger) {
-            $logPath = dirname(__DIR__) . DIRECTORY_SEPARATOR . 'logs' . DIRECTORY_SEPARATOR . 'gsi-lib.log';
-            $this->logger = new Logger('gsi-lib')
-                ->pushHandler(new StreamHandler($logPath))
-                ->pushHandler(new StreamHandler('php://stdout'));
-        }
+        $logPath = dirname(__DIR__) . DIRECTORY_SEPARATOR . 'logs' . DIRECTORY_SEPARATOR . 'gsi-lib.log';
+        $this->logger = new Logger('gsi-lib')
+            ->pushHandler(new StreamHandler($logPath))
+            ->pushHandler(new StreamHandler('php://stdout'));
     }
 
     public function handlePayload(string $rawJson): void
     {
         $data = json_decode($rawJson, true);
+
+        if (json_last_error() !== JSON_ERROR_NONE) {
+            $this->logger->error('Error decoding payload: ' . json_last_error_msg());
+        }
+
         $newState = GameStateFactory::build($data);
         $events = new ArrayObject();
 
@@ -47,6 +46,7 @@ class GameStateManager
             $event = $detector->detect($this->currentState, $newState);
 
             if ($event instanceof MatchEvent) {
+                $this->logger->info('Event detected: ' . $event->type->name);
                 $events->append($event);
             }
         }
@@ -55,10 +55,12 @@ class GameStateManager
          * @var MatchEvent $event
          */
         foreach ($events as $event) {
-            $this->dispatcher->dispatch($event);
+            $event = $this->dispatcher->dispatch($event);
+            $this->logger->info('Event dispatched: ' . $event->type->name);
         }
 
         $this->currentState = $newState;
+        $this->logger->info('Updated current state');
     }
 
     public function addDetector(EventDetectorInterface $detector)

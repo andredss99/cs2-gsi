@@ -34,6 +34,6 @@ class GameStateFactory
             );
         }
 
-        return new GameState($map, $round, $score);
+        return new GameState($map, $round, $score, $data['previously'] ?? null, $data['added'] ?? null);
     }
 }
