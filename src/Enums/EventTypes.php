@@ -2,7 +2,7 @@
 
 namespace Gsi\Enums;
 
-enum Events
+enum EventTypes
 {
     case ROUND_STARTED;
     case ROUND_OVER;
