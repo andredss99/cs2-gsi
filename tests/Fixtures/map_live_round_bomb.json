@@ -4,7 +4,7 @@
     "appid": 730,
     "version": 14126,
     "steamid": "76561198056528922",
-    "timestamp": 1764539081
+    "timestamp": 1764539066
   },
   "map": {
     "mode": "casual",
@@ -73,8 +73,8 @@
       }
     },
     "spectarget": "452",
-    "position": "691.45, -369.27, -207.97",
-    "forward": "-0.22, 0.98, 0.03"
+    "position": "136.63, -19.55, -215.97",
+    "forward": "0.33, -0.70, -0.63"
   },
   "allplayers": {
     "432": {
@@ -118,8 +118,8 @@
           "state": "active"
         }
       },
-      "position": "-839.37, -1793.00, -152.97",
-      "forward": "0.97, 0.21, -0.08"
+      "position": "248.66, -1412.83, -350.97",
+      "forward": "-0.99, -0.12, 0.00"
     },
     "436": {
       "name": "Ulysses",
@@ -246,8 +246,8 @@
           "state": "active"
         }
       },
-      "position": "691.45, -369.27, -207.97",
-      "forward": "-0.22, 0.98, 0.03"
+      "position": "136.63, -19.55, -215.97",
+      "forward": "0.33, -0.70, -0.63"
     },
     "457": {
       "name": "Telsen",
@@ -291,8 +291,8 @@
           "state": "active"
         }
       },
-      "position": "1298.37, -119.33, -211.97",
-      "forward": "-0.96, 0.28, -0.01"
+      "position": "1663.40, -772.78, -274.81",
+      "forward": "-0.30, -0.95, 0.00"
     },
     "461": {
       "name": "Hastings",
@@ -391,8 +391,8 @@
           "state": "active"
         }
       },
-      "position": "-807.69, 295.80, 16.03",
-      "forward": "0.06, -1.00, -0.03"
+      "position": "-1002.61, -310.47, -213.47",
+      "forward": "-0.82, -0.58, 0.00"
     },
     "476": {
       "name": "Conleth",
@@ -425,29 +425,87 @@
   },
   "phase_countdowns": {
     "phase": "bomb",
-    "phase_ends_in": "26.9"
+    "phase_ends_in": "39.8"
   },
   "grenades": {},
   "bomb": {
     "state": "planted",
     "position": "137.66, -21.94, -215.97",
-    "countdown": "26.9"
+    "countdown": "39.8"
+  },
+  "added": {
+    "round": {
+      "bomb": true
+    },
+    "bomb": {
+      "countdown": true
+    }
   },
   "previously": {
+    "player": {
+      "match_stats": {
+        "score": 4
+      },
+      "state": {
+        "money": 1300
+      },
+      "weapons": {
+        "weapon_1": {
+          "state": "holstered"
+        },
+        "weapon_2": {
+          "name": "weapon_c4",
+          "paintkit": "default",
+          "type": "C4",
+          "state": "active"
+        }
+      },
+      "position": "137.66, -21.95, -215.97",
+      "forward": "0.01, -0.26, -0.96"
+    },
     "allplayers": {
+      "432": {
+        "position": "316.22, -1404.69, -350.97",
+        "forward": "-1.00, -0.10, 0.01"
+      },
+      "452": {
+        "state": {
+          "money": 1300
+        },
+        "match_stats": {
+          "score": 4
+        },
+        "weapons": {
+          "weapon_1": {
+            "state": "holstered"
+          },
+          "weapon_2": {
+            "name": "weapon_c4",
+            "paintkit": "default",
+            "type": "C4",
+            "state": "active"
+          }
+        },
+        "position": "137.66, -21.95, -215.97",
+        "forward": "0.01, -0.26, -0.96"
+      },
       "457": {
-        "position": "1334.48, -129.23, -211.97",
-        "forward": "-0.96, 0.26, -0.01"
+        "position": "1641.45, -737.70, -262.97",
+        "forward": "-0.04, -1.00, 0.01"
       },
       "472": {
-        "forward": "0.07, -1.00, -0.03"
+        "position": "-934.16, -332.72, -213.47",
+        "forward": "-0.93, -0.36, 0.01"
       }
     },
     "phase_countdowns": {
-      "phase_ends_in": "27.2"
+      "phase": "live",
+      "phase_ends_in": "81.3"
     },
     "bomb": {
-      "countdown": "27.2"
+      "state": "planting",
+      "position": "137.66, -21.95, -215.97",
+      "player": "452"
     }
   }
 }

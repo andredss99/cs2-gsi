@@ -10,8 +10,8 @@ readonly class GameState implements JsonSerializable
         private ?Map $map,
         private ?Round $round,
         private ?Score $score,
-        private ?array $previously,
-        private ?array $added
+        private ?array $previously = null,
+        private ?array $added = null
     ) {
     }
 
