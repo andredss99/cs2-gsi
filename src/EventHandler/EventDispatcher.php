@@ -2,8 +2,6 @@
 
 namespace Gsi\EventHandler;
 
-use Gsi\EventHandler\Listener\EventListenerInterface;
-use Gsi\EventHandler\Listener\ListenerProvider;
 use Psr\EventDispatcher\EventDispatcherInterface;
 use Psr\EventDispatcher\ListenerProviderInterface;
 

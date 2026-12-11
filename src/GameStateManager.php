@@ -2,52 +2,48 @@
 
 namespace Gsi;
 
-use ArrayObject;
 use Gsi\Domain\GameState;
-use Gsi\EventHandler\{Detectors\EventDetectorInterface, EventDispatcher, MatchEvent};
+use Gsi\EventHandler\{Detectors\EventDetectorInterface, MatchEvent};
 use Gsi\Normalizer\GameStateFactory;
-use Monolog\Handler\StreamHandler;
-use Monolog\Logger;
+use JsonException;
 use Psr\EventDispatcher\EventDispatcherInterface;
 use Psr\Log\LoggerInterface;
+use SplObjectStorage;
 
 class GameStateManager
 {
-    private GameState $currentState;
-    private ArrayObject $detectors;
-    private EventDispatcherInterface $dispatcher;
-    private LoggerInterface $logger;
+    private ?GameState $currentState = null;
+    private SplObjectStorage $detectors;
 
-    public function __construct(EventDispatcherInterface $dispatcher)
-    {
-        $this->dispatcher = $dispatcher;
-
-        $logPath = dirname(__DIR__) . DIRECTORY_SEPARATOR . 'logs' . DIRECTORY_SEPARATOR . 'gsi-lib.log';
-        $this->logger = new Logger('gsi-lib')
-            ->pushHandler(new StreamHandler($logPath))
-            ->pushHandler(new StreamHandler('php://stdout'));
+    public function __construct(
+        private readonly EventDispatcherInterface $dispatcher,
+        private readonly ?LoggerInterface $logger = null
+    ) {
+        $this->detectors = new SplObjectStorage();
     }
 
     public function handlePayload(string $rawJson): void
     {
-        $data = json_decode($rawJson, true);
+        try {
+            $data = json_decode($rawJson, true, flags: JSON_THROW_ON_ERROR);
 
-        if (json_last_error() !== JSON_ERROR_NONE) {
-            $this->logger->error('Error decoding payload: ' . json_last_error_msg());
+            if (!is_array($data)) {
+                throw new JsonException('Payload is not a JSON object');
+            }
+        } catch (JsonException $e) {
+            $this->logger->error('Error decoding payload: ' . $e->getMessage());
+            return;
         }
 
         $newState = GameStateFactory::build($data);
-        $events = new ArrayObject();
+        $events = [];
 
-        /**
-         * @var EventDetectorInterface $detector
-         */
+        /** @var EventDetectorInterface $detector */
         foreach ($this->detectors as $detector) {
-            $event = $detector->detect($this->currentState, $newState);
+            $event = $detector->detect($newState, $this->currentState);
 
             if ($event instanceof MatchEvent) {
-                $this->logger->info('Event detected: ' . $event->type->name);
-                $events->append($event);
+                $events[] = $event;
             }
         }
 
@@ -56,34 +52,31 @@ class GameStateManager
          */
         foreach ($events as $event) {
             $event = $this->dispatcher->dispatch($event);
-            $this->logger->info('Event dispatched: ' . $event->type->name);
         }
 
         $this->currentState = $newState;
-        $this->logger->info('Updated current state');
     }
 
     public function addDetector(EventDetectorInterface $detector)
     {
-        if (!$this->detectors->offsetExists($detector)) {
-            $this->detectors->append($detector);
-        }
+        $this->detectors->attach($detector);
     }
 
     public function removeDetector(EventDetectorInterface $detector)
     {
-        if ($this->detectors->offsetExists($detector)) {
-            $this->detectors->offsetUnset($detector);
-        }
+        $this->detectors->detach($detector);
     }
 
     public function setDetectors(array $detectors)
     {
-        $this->detectors = new ArrayObject($detectors);
+        $this->clearDetectors();
+        array_walk($detectors, function ($detector) {
+            $this->addDetector($detector);
+        });
     }
 
     public function clearDetectors()
     {
-        $this->detectors = new ArrayObject();
+        $this->detectors = new SplObjectStorage();
     }
 }

@@ -39,7 +39,7 @@ readonly class Round implements JsonSerializable
     {
         return [
             'current' => $this->current,
-            'phase' => $this->phase->value,
+            'phase' => $this->phase->formatted(),
             'countdown' => $this->countdown,
             'bomb' => $this->bomb->jsonSerialize()
         ];

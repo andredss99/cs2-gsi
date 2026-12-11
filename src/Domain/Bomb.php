@@ -20,7 +20,7 @@ readonly class Bomb implements JsonSerializable
     public function jsonSerialize(): array
     {
         return [
-            'state' => $this->state->value
+            'state' => $this->state->formatted()
         ];
     }
 }

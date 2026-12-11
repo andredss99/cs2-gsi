@@ -3,13 +3,15 @@
 use Gsi\Enums\EventTypes;
 use Gsi\EventHandler\Listener\ListenerProvider;
 use Gsi\EventHandler\MatchEvent;
+use Gsi\Normalizer\GameStateFactory;
 
 beforeEach(function() {
     $this->provider = new ListenerProvider();
 });
 
 test('get listeners for event', function (EventTypes $eventType) {
-    $event = new MatchEvent($eventType);
+    $gameState = GameStateFactory::build(fixture('map_warmup'));
+    $event = new MatchEvent($eventType, $gameState, null);
 
     expect($this->provider->getListenersForEvent($event))->toBeArray()
         ->and($this->provider->getListenersForEvent($event))->toBeEmpty();

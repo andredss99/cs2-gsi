@@ -11,16 +11,19 @@ use Gsi\EventHandler\MatchEvent;
 
 class RoundStarted implements EventDetectorInterface
 {
-    public function detect(GameState $current, GameState $new): MatchEvent|null
+    public function detect(GameState $new, ?GameState $current): MatchEvent|null
     {
+        if (is_null($current)) {
+            if ($new->getRound() instanceof Round && $new->getRound()->getPhase() === RoundPhase::LIVE) {
+                return new MatchEvent(EventTypes::ROUND_STARTED, $new, $current);
+            }
+        }
+
         if (
-            (
-                is_null($current->getRound()) && $new->getRound() instanceof Round ||
-                isset($new->getPreviously()['round']['phase'])
-            ) &&
+            isset($new->getPreviously()['round']['phase']) &&
             $new->getRound()->getPhase() === RoundPhase::LIVE
         ) {
-            return new MatchEvent(EventTypes::ROUND_STARTED);
+            return new MatchEvent(EventTypes::ROUND_STARTED, $new, $current);
         }
 
         return null;

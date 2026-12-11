@@ -7,5 +7,5 @@ use Gsi\EventHandler\MatchEvent;
 
 interface EventDetectorInterface
 {
-    public function detect(GameState $current, GameState $new): MatchEvent|null;
+    public function detect(GameState $new, ?GameState $current): MatchEvent|null;
 }

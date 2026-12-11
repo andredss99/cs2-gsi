@@ -47,6 +47,11 @@ function fixture($name): array {
     );
 }
 
+function rawFixture($name): string
+{
+    return file_get_contents(__DIR__ . DIRECTORY_SEPARATOR . "Fixtures/{$name}.json");
+}
+
 function payload(array $overrides = []): array
 {
     $base = fixture('map_live_round_live');
