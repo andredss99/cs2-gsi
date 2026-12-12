@@ -4,21 +4,11 @@
 
 ## What is this project?
 
-This library receives the data that Counter-Strike 2 sends through
-**Game State Integration** (GSI), normalizes it into immutable domain objects
-and emits events such as "round started" or "bomb planted" that your code can
-listen to.
+This library receives the data that Counter-Strike 2 sends through **Game State Integration** (GSI), normalizes it into immutable domain objects and emits events such as "round started" or "bomb planted" that your code can listen to.
 
-GSI is a feature of CS2 that sends live match data to a server over HTTP, from
-the current round to how many bullets are left in each player's magazine. It is
-what allows tournament productions to make an entire arena react to the match
-in real time, with custom HUDs, lights and even pyrotechnics.
+GSI is a CS2 feature that sends live match data to a server over HTTP, from the current round to how many bullets are left in each player's magazine. It is what allows tournament productions to make an entire arena react to the match in real time, with custom HUDs, lights and even pyrotechnics.
 
-There are GSI implementations in other languages (see the
-[Valve Developer Community list](https://developer.valvesoftware.com/wiki/Counter-Strike:_Global_Offensive_Game_State_Integration#Third-party_libraries)),
-but I couldn't find one in PHP. Runtimes like Swoole and FrankenPHP keep the
-process alive between requests, which makes PHP a good fit for tracking a match
-as it happens, and that is what this library is built for.
+There are GSI implementations in other languages (see the [Valve Developer Community list](https://developer.valvesoftware.com/wiki/Counter-Strike:_Global_Offensive_Game_State_Integration#Third-party_libraries)), but I couldn't find one in PHP. Runtimes like Swoole and FrankenPHP keep the process alive between requests, which makes PHP a good fit for tracking a match as it happens, and that is what this library is built for.
 
 > **Status:** early development. See [Events](#events) for what is currently supported.
 
@@ -47,8 +37,6 @@ flowchart LR
     G --> H[Your listeners]
 ```
 
-<!-- TODO: add the domain class diagram here -->
-
 ### Design notes
 
 - **Immutable domain.** Previous and new states can be compared safely, and no listener can alter them.
@@ -56,6 +44,22 @@ flowchart LR
 - **First payload.** There is no previous state on the first payload, so detectors receive `null` as the previous state.
 - **Listeners are registered per event type.** `ListenerProvider::on()` takes an `EventTypes` case (for example `EventTypes::ROUND_STARTED`).
 - **Stateful by design.** The manager holds the last known state in memory. In PHP-FPM, where every request starts from scratch, that state is lost between requests. Run the manager inside a long-lived process.
+
+## Events
+
+Each event is identified by a case of the `EventTypes` enum and is produced by a detector.
+
+| Event | Detector | Status |
+| --- | --- | --- |
+| `ROUND_STARTED` | `RoundStarted` | Available |
+| `ROUND_OVER` | - | Planned |
+| `BOMB_PLANTING` | - | Planned |
+| `BOMB_PLANTED` | - | Planned |
+| `BOMB_DEFUSING` | - | Planned |
+| `BOMB_DEFUSED` | - | Planned |
+| `BOMB_EXPLODED` | - | Planned |
+
+The planned cases already exist in the enum, so listeners can be registered for them, but nothing emits them until their detectors are implemented. See [Custom detectors](#custom-detectors) if you want to write one.
 
 ## Requirements
 
@@ -134,6 +138,8 @@ $manager->addDetector(new RoundStarted());
 // Feed it the raw JSON body of the POST that CS2 sends.
 $manager->handlePayload($rawJson);
 ```
+
+A complete, runnable version of this flow lives in [`tests/Feature/GameStateIntegrationTest.php`](tests/Feature/GameStateIntegrationTest.php).
 
 ### 3. Receive the payloads
 
