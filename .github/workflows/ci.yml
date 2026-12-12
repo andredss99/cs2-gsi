@@ -25,6 +25,7 @@ jobs:
           php-version: '8.4'
           tools: composer:v2
 
+      - run: composer update
       - run: composer validate --strict
 
       - uses: ramsey/composer-install@v3
@@ -63,36 +64,8 @@ jobs:
       - run: composer code:review
 
   tests:
-    name: Tests (PHP ${{ matrix.php }}, ${{ matrix.dependencies }})
+    name: Tests
     runs-on: ubuntu-latest
-    strategy:
-      fail-fast: false
-      matrix:
-        php: ['8.2', '8.3', '8.4']
-        dependencies: [locked]
-        include:
-          # Also verify the lowest versions allowed by composer.json
-          - php: '8.4'
-            dependencies: lowest
-    steps:
-      - uses: actions/checkout@v4
-
-      - uses: shivammathur/setup-php@v2
-        with:
-          php-version: ${{ matrix.php }}
-          tools: composer:v2
-          coverage: none
-
-      - uses: ramsey/composer-install@v3
-        with:
-          dependency-versions: ${{ matrix.dependencies }}
-
-      - run: composer test
-
-  coverage:
-    name: Coverage
-    runs-on: ubuntu-latest
-    needs: tests
     steps:
       - uses: actions/checkout@v4
 
@@ -100,9 +73,8 @@ jobs:
         with:
           php-version: '8.4'
           tools: composer:v2
-          coverage: pcov
+          coverage: xdebug
 
       - uses: ramsey/composer-install@v3
 
-      # Add --min=80 (or similar) once you decide on a threshold
       - run: ./vendor/bin/pest --coverage

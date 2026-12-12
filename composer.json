@@ -4,7 +4,8 @@
     "type": "library",
     "license": "Apache-2.0",
     "require": {
-        "psr/event-dispatcher": "^1.0"
+        "psr/event-dispatcher": "^1.0",
+        "php": ">=8.4.1"
     },
     "autoload": {
         "psr-4": {
