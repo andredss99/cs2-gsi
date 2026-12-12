@@ -28,5 +28,6 @@ it('detects a ROUND_STARTED event', function () {
         previously: ['round' => ['phase' => 'freezetime']]
     );
 
-    expect($detector->detect($newState, $currentState))->toBeInstanceOf(MatchEvent::class);
+    expect($detector->detect($newState, $currentState))->toBeInstanceOf(MatchEvent::class)
+        ->and($detector->detect($newState, null))->toBeInstanceOf(MatchEvent::class);
 });

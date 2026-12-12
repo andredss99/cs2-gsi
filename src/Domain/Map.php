@@ -27,7 +27,7 @@ readonly class Map implements JsonSerializable
     {
         return [
             'name' => $this->name,
-            'phase' => $this->phase->value
+            'phase' => $this->phase->formatted()
         ];
     }
 }
