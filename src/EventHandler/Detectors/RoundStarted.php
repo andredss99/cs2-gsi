@@ -21,7 +21,7 @@ class RoundStarted implements EventDetectorInterface
 
         if (
             isset($new->getPreviously()['round']['phase']) &&
-            $new->getRound()->getPhase() === RoundPhase::LIVE
+            $new->getRound()?->getPhase() === RoundPhase::LIVE
         ) {
             return new MatchEvent(EventTypes::ROUND_STARTED, $new, $current);
         }

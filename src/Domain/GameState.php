@@ -43,9 +43,9 @@ readonly class GameState implements JsonSerializable
     public function jsonSerialize(): array
     {
         return [
-            'map' => ($this->map) ? $this->map->jsonSerialize() : null,
-            'round' => ($this->round) ? $this->round->jsonSerialize() : null,
-            'score' => ($this->score) ? $this->score->jsonSerialize() : null
+            'map' => $this->map?->jsonSerialize() ?? null,
+            'round' => $this->round?->jsonSerialize() ?? null,
+            'score' => $this->score?->jsonSerialize() ?? null
         ];
     }
 }

@@ -34,10 +34,10 @@ it('dispatches a round started event to the corresponding listeners', function (
     expect($received)->toBe([
         'round' => [
             'current' => 0,
-            'phase' => RoundPhase::LIVE->formatted(),
+            'phase' => RoundPhase::LIVE->value,
             'countdown' => 134.9,
             'bomb' => [
-                'state' => BombState::CARRIED->formatted()
+                'state' => BombState::CARRIED->value
             ]
         ]
     ]);

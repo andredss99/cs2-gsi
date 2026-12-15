@@ -18,6 +18,7 @@ class GameStateFactory
         $map = null;
         $score = null;
         $round = null;
+        $bomb = null;
 
         if (isset($data['map'])) {
             $map = new Map($data['map']['name'], MapPhase::from($data['map']['phase']));
@@ -25,7 +26,10 @@ class GameStateFactory
         }
 
         if (isset($data['round'])) {
-            $bomb = new Bomb(BombState::from($data['bomb']['state']));
+            if (isset($data['bomb'])) {
+                $bomb = new Bomb(BombState::from($data['bomb']['state']));
+            }
+
             $round = new Round(
                 $data['map']['round'],
                 RoundPhase::from($data['round']['phase']),

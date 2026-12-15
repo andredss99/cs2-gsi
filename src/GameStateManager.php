@@ -31,7 +31,7 @@ class GameStateManager
                 throw new JsonException('Payload is not a JSON object');
             }
         } catch (JsonException $e) {
-            $this->logger->error('Error decoding payload: ' . $e->getMessage());
+            $this->logger?->error('Error decoding payload: ' . $e->getMessage());
             return;
         }
 
@@ -57,26 +57,40 @@ class GameStateManager
         $this->currentState = $newState;
     }
 
-    public function addDetector(EventDetectorInterface $detector)
+    public function getCurrentState(): ?GameState
     {
-        $this->detectors->attach($detector);
+        return $this->currentState;
     }
 
-    public function removeDetector(EventDetectorInterface $detector)
+    public function addDetector(EventDetectorInterface $detector): self
     {
-        $this->detectors->detach($detector);
+        $this->detectors->offsetSet($detector);
+        return $this;
     }
 
-    public function setDetectors(array $detectors)
+    public function removeDetector(EventDetectorInterface $detector): self
+    {
+        $this->detectors->offsetUnset($detector);
+        return $this;
+    }
+
+    /**
+     * @param array<EventDetectorInterface> $detectors
+     */
+    public function setDetectors(array $detectors): self
     {
         $this->clearDetectors();
         array_walk($detectors, function ($detector) {
             $this->addDetector($detector);
         });
+
+        return $this;
     }
 
-    public function clearDetectors()
+    public function clearDetectors(): self
     {
         $this->detectors = new SplObjectStorage();
+
+        return $this;
     }
 }
