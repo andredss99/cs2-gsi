@@ -27,6 +27,11 @@ class GameStateManager
         try {
             $data = json_decode($rawJson, true, flags: JSON_THROW_ON_ERROR);
 
+            //Awaiting match start
+            if (!isset($data['map'])) {
+                return;
+            }
+
             if (!is_array($data)) {
                 throw new JsonException('Payload is not a JSON object');
             }
