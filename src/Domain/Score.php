@@ -8,7 +8,8 @@ readonly class Score implements JsonSerializable
 {
     public function __construct(
         private int $ct,
-        private int $t
+        private int $t,
+        private array $winHistory = []
     ) {
     }
 
@@ -22,11 +23,17 @@ readonly class Score implements JsonSerializable
         return $this->t;
     }
 
+    public function getWinHistory(): array
+    {
+        return $this->winHistory;
+    }
+
     public function jsonSerialize(): array
     {
         return [
             'ct' => $this->ct,
-            't' => $this->t
+            't' => $this->t,
+            'winHistory' => $this->winHistory
         ];
     }
 }

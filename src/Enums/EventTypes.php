@@ -4,6 +4,7 @@ namespace Gsi\Enums;
 
 enum EventTypes
 {
+    case FREEZETIME_STARTED;
     case ROUND_STARTED;
     case ROUND_OVER;
     case BOMB_PLANTING;
@@ -12,7 +13,7 @@ enum EventTypes
     case BOMB_DEFUSED;
     case BOMB_EXPLODED;
 
-    public function forPayload(): string
+    public function nameForPayload(): string
     {
         return $this->subject() . '.' . $this->action();
     }
