@@ -16,7 +16,7 @@ test('get listeners for event', function (EventTypes $eventType) {
     expect($this->provider->getListenersForEvent($event))->toBeArray()
         ->and($this->provider->getListenersForEvent($event))->toBeEmpty();
 
-    $this->provider->on($eventType, fn() => true);
+    $this->provider->on([$eventType], fn() => true);
 
     expect($this->provider->getListenersForEvent($event))->toBeArray()
         ->and($this->provider->getListenersForEvent($event))->toHaveLength(1)

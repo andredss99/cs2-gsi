@@ -21,17 +21,26 @@ class GameStateFactory
         $bomb = null;
 
         if (isset($data['map'])) {
+            $roundWins = self::normalizeRoundWins($data['map']['round_wins'] ?? []);
+
             $map = new Map($data['map']['name'], MapPhase::from($data['map']['phase']));
-            $score = new Score($data['map']['team_ct']['score'], $data['map']['team_t']['score']);
+            $score = new Score(
+                $data['map']['team_ct']['score'],
+                $data['map']['team_t']['score'],
+                $roundWins
+            );
+        }
+
+        if (isset($data['bomb'])) {
+            $bomb = new Bomb(
+                BombState::from($data['bomb']['state']),
+                $data['bomb']['countdown'] ?? null
+            );
         }
 
         if (isset($data['round'])) {
-            if (isset($data['bomb'])) {
-                $bomb = new Bomb(BombState::from($data['bomb']['state']));
-            }
-
             $round = new Round(
-                $data['map']['round'],
+                (int) $data['map']['round'] + 1,
                 RoundPhase::from($data['round']['phase']),
                 (float) $data['phase_countdowns']['phase_ends_in'],
                 $bomb
@@ -39,5 +48,19 @@ class GameStateFactory
         }
 
         return new GameState($map, $round, $score, $data['previously'] ?? null, $data['added'] ?? null);
+    }
+
+    private static function normalizeRoundWins(array $roundWins): array
+    {
+        array_walk($roundWins, function (string &$winnerInformation) {
+            $winnerInformation = explode('_', $winnerInformation);
+
+            $winnerInformation = [
+                'winner' => $winnerInformation[0],
+                'by' => $winnerInformation[2]
+            ];
+        });
+
+        return $roundWins;
     }
 }

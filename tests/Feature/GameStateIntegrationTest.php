@@ -3,7 +3,7 @@
 use Gsi\Enums\BombState;
 use Gsi\Enums\EventTypes;
 use Gsi\Enums\RoundPhase;
-use Gsi\EventHandler\Detectors\RoundStarted;
+use Gsi\EventHandler\Detectors\RoundDetector;
 use Gsi\EventHandler\EventDispatcher;
 use Gsi\EventHandler\Listener\ListenerProvider;
 use Gsi\EventHandler\MatchEvent;
@@ -14,7 +14,7 @@ it('dispatches a round started event to the corresponding listeners', function (
     $listenerProvider = new ListenerProvider();
     $received = [];
 
-    $listenerProvider->on(EventTypes::ROUND_STARTED, function($event) use (&$received) {
+    $listenerProvider->on([EventTypes::ROUND_STARTED], function($event) use (&$received) {
         /** @var MatchEvent $event */
 
         $received = [
@@ -23,17 +23,17 @@ it('dispatches a round started event to the corresponding listeners', function (
     });
 
     $dispatcher = new EventDispatcher($listenerProvider);
-    $roundStartedDetector = new RoundStarted();
+    $roundDetector = new RoundDetector();
 
     $manager = new GameStateManager($dispatcher);
-    $manager->addDetector($roundStartedDetector);
+    $manager->addDetector($roundDetector);
 
     $manager->handlePayload(rawFixture('map_live_round_freezetime'));
     $manager->handlePayload(rawFixture('map_live_round_live'));
 
     expect($received)->toBe([
         'round' => [
-            'current' => 0,
+            'current' => 1,
             'phase' => RoundPhase::LIVE->value,
             'countdown' => 134.9,
             'bomb' => [

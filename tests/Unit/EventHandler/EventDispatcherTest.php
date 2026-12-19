@@ -10,7 +10,7 @@ use Gsi\Normalizer\GameStateFactory;
 test('the event is returned when dispatched', function () {
     $gameState = GameStateFactory::build(fixture('map_warmup'));
     $listenerProvider = new ListenerProvider();
-    $listenerProvider->on(EventTypes::BOMB_EXPLODED, fn() => true);
+    $listenerProvider->on([EventTypes::BOMB_EXPLODED], fn() => true);
 
     $dispatcher = new EventDispatcher($listenerProvider);
     $event = new MatchEvent(EventTypes::BOMB_EXPLODED, $gameState, null);
@@ -32,7 +32,7 @@ test('executes listeners when their related event is dispatched', function () {
     };
 
     $listenerProvider = new ListenerProvider();
-    $listenerProvider->on(EventTypes::BOMB_EXPLODED, $listenerSpy);
+    $listenerProvider->on([EventTypes::BOMB_EXPLODED], $listenerSpy);
 
     $dispatcher = new EventDispatcher($listenerProvider);
     $event = new MatchEvent(EventTypes::BOMB_EXPLODED, $gameState, null);
