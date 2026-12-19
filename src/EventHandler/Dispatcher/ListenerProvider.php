@@ -1,6 +1,6 @@
 <?php
 
-namespace Gsi\EventHandler\Listener;
+namespace Gsi\EventHandler\Dispatcher;
 
 use Gsi\Enums\EventTypes;
 use Gsi\EventHandler\MatchEvent;

@@ -8,4 +8,6 @@ enum MapPhase: string
 
     case LIVE = 'live';
     case WARMUP = 'warmup';
+    case INTERMISSION = 'intermission';
+    case GAMEOVER = 'gameover';
 }

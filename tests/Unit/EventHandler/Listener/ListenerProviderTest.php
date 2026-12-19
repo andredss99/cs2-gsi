@@ -1,7 +1,7 @@
 <?php
 
 use Gsi\Enums\EventTypes;
-use Gsi\EventHandler\Listener\ListenerProvider;
+use Gsi\EventHandler\Dispatcher\ListenerProvider;
 use Gsi\EventHandler\MatchEvent;
 use Gsi\Normalizer\GameStateFactory;
 

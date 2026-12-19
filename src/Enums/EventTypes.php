@@ -7,11 +7,14 @@ enum EventTypes
     case FREEZETIME_STARTED;
     case ROUND_STARTED;
     case ROUND_OVER;
+
     case BOMB_PLANTING;
     case BOMB_PLANTED;
     case BOMB_DEFUSING;
     case BOMB_DEFUSED;
     case BOMB_EXPLODED;
+
+    case GAME_OVER;
 
     public function nameForPayload(): string
     {

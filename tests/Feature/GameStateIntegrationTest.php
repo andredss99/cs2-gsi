@@ -4,11 +4,10 @@ use Gsi\Enums\BombState;
 use Gsi\Enums\EventTypes;
 use Gsi\Enums\RoundPhase;
 use Gsi\EventHandler\Detectors\RoundDetector;
-use Gsi\EventHandler\EventDispatcher;
-use Gsi\EventHandler\Listener\ListenerProvider;
+use Gsi\EventHandler\Dispatcher\EventDispatcher;
+use Gsi\EventHandler\Dispatcher\ListenerProvider;
 use Gsi\EventHandler\MatchEvent;
 use Gsi\GameStateManager;
-use Monolog\Logger;
 
 it('dispatches a round started event to the corresponding listeners', function () {
     $listenerProvider = new ListenerProvider();

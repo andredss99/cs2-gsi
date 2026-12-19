@@ -1,6 +1,6 @@
 <?php
 
-namespace Gsi\EventHandler;
+namespace Gsi\EventHandler\Dispatcher;
 
 use Psr\EventDispatcher\EventDispatcherInterface;
 use Psr\EventDispatcher\ListenerProviderInterface;
