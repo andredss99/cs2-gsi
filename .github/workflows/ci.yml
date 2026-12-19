@@ -61,7 +61,7 @@ jobs:
 
       - uses: ramsey/composer-install@v3
 
-      - run: composer code:review
+      - run: vendor/bin/phpstan analyse -c phpstan.neon
 
   tests:
     name: Tests

@@ -16,7 +16,7 @@ class ListenerProvider implements ListenerProviderInterface
     public function on(array $eventTypes, callable $listener): void
     {
         foreach (array_unique($eventTypes, SORT_REGULAR) as $key => $eventType) {
-            if (!$eventType instanceof EventTypes) {
+            if (!($eventType instanceof EventTypes)) {
                 continue;
             }
             $this->listeners[$eventType->name][] = $listener;

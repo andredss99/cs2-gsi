@@ -27,7 +27,7 @@
         "test": "vendor/bin/pest",
         "code:style:analyse": "vendor/bin/phpcs --colors --standard=PSR12 src/",
         "code:style:fix": "vendor/bin/phpcbf --colors --standard=PSR12 src/",
-        "code:review": "vendor/bin/phpstan analyse --level=4 src"
+        "code:review": "vendor/bin/phpstan"
     },
     "config": {
         "allow-plugins": {

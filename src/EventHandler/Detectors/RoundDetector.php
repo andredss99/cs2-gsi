@@ -17,7 +17,7 @@ class RoundDetector implements EventDetectorInterface
             (is_null($current) && $new->getRound() instanceof Round) ||
             (isset($new->getPreviously()['round']['phase']))
         ) {
-            return match($new->getRound()->getPhase()) {
+            return match ($new->getRound()->getPhase()) {
                 RoundPhase::LIVE => new MatchEvent(EventTypes::ROUND_STARTED, $new, $current),
                 RoundPhase::OVER => new MatchEvent(EventTypes::ROUND_OVER, $new, $current),
                 RoundPhase::FREEZETIME => new MatchEvent(EventTypes::FREEZETIME_STARTED, $new, $current),
